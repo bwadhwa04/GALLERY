@@ -1,0 +1,65 @@
+<div class="bg-[url(https://images.wallpapersden.com/image/download/black-color-liquid-4k_bGtpbmeUmZqaraWkpJRqZmdlrWdtbWU.jpg)] bg-cover">
+<div class="hero mx-auto min-h-screen flex-col sm:w-4/5 md:w-3/5 lg:w-4/5 2xl:w-3/5">
+  <div class="hero-content flex-col lg:flex-row-reverse! w-4/5 rounded-xl backdrop-blur-lg shadow-md shadow-black -mt-16">
+    <div class="text-center text-white lg:w-3/5 xl:w-4/5 lg:text-left!">
+      <h1 class="text-5xl font-bold">Login now!</h1>
+      <p class="py-6 max-lg:hidden">
+        And get access to all your albums and images that holds your precious memories and revisit them.
+      </p>
+    </div>
+    <div class="card bg-base-100 w-full  max-w-md shadow-2xl pb-3">
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: {class: "card-body"}) do |f|%>
+        <%= image_tag "white_logo.png", class: "w-1/2 mx-auto" %>
+        <fieldset class="fieldset">
+           <%= f.label :email %><br />
+           <%= f.email_field :email, class: "input w-full -mt-5 mb-4", autofocus: true, autocomplete: "email", required: true %>
+
+           <%= f.label :password %><br />
+           <%= f.password_field :password, class: "input w-full -mt-5 mb-4", autocomplete: "current-password", required: true %>
+
+           <%= render "devise/shared/error_messages", resource: resource %>
+
+          <div>
+            <%= render "devise/shared/links" %>
+          </div>
+
+          <%= f.submit "Log in", class: "btn btn-neutral mt-4" %>
+        </fieldset>
+      <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+
+<%
+=begin%>
+ <div class="bg-[url(https://images.wallpapersden.com/image/download/black-color-liquid-4k_bGtpbmeUmZqaraWkpJRqZmdlrWdtbWU.jpg)] bg-cover">
+<div class="hero mx-auto min-h-screen flex-col w-3/5">
+  <div class="hero-content flex-col lg:flex-row-reverse! w-4/5 rounded-xl backdrop-blur-lg shadow-md shadow-black">
+    <div class="text-center text-white lg:text-left! ">
+      <h1 class="text-5xl font-bold">Login now!</h1>
+      <p class="py-6">
+        Provident cupiditate voluptatem et in. Quaerat fugiat ut assumenda excepturi exercitationem
+        quasi. In deleniti eaque aut repudiandae et a id nisi.
+      </p>
+    </div>
+    <div class="card bg-base-100 w-full max-w-md shrink-0 shadow-2xl py-5">
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: {class: "card-body"}) do |f|%>
+        <fieldset class="fieldset">
+           <%= f.label :email %><br />
+           <%= f.email_field :email, class: "input w-full -mt-4 mb-4", autofocus: true, autocomplete: "email" %>
+           <%= f.label :password %><br />
+           <%= f.password_field :password, class: "input w-full -mt-4", autocomplete: "current-password" %>
+          <div><%= render "devise/shared/links" %></div>
+          <%= f.submit "Log in", class: "btn btn-neutral mt-4" %>
+        </fieldset>
+      <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+</div> 
+<%
+=end%>

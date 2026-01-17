@@ -1,0 +1,36 @@
+<% content_for :page_js do %>
+  <%= javascript_include_tag "controllers/add_tags_dynamically", 'data-turbo-track': "reload" %>
+<% end %>
+
+<%= render "partials/navbar" %>
+
+<div class="bg-[url(https://img.freepik.com/free-vector/seamless-white-interlaced-rounded-arc-patterned-background_53876-97975.jpg?semt=ais_hybrid&w=740&q=80)] min-h-screen pt-20">
+  <div class="w-4/5 flex justify-around mx-auto">
+    <div class="w-sm mt-10 h-46 max-lg:hidden">
+      <%= image_tag "camera-flash.gif",  class: "mx-auto h-full" %>
+    </div>
+    <div class="max-sm:w-11/12 sm:w-lg shadow-gray-500 shadow-lg bg-base-200 border-6 border-neutral rounded-2xl py-8">
+      <p class="text-4xl max-sm:px-5 text-center mb-6 mt-4 font-extrabold">Create Your New Album</p>
+
+      <%= form_with model: @album, html: { multipart: true, class: "w-lg mx-auto flex flex-col gap-2 py-6 pr-6 pl-4" } do |form| %>
+        <%= form.label :title %>
+        <%= form.text_field :title, class: "input input-neutral sm:w-full", placeholder: "Enter title", required: true %><br>
+
+        <%= form.label :description %>
+        <%= form.text_area :description, class: "textarea textarea-neutral sm:w-full", placeholder: "Enter description for your album",  required: true %><br>
+
+        <%= form.file_field :images, multiple: true, class: "file-input file-input-neutral", required: true %> <br>
+
+        <div id="tags-display" class="max-sm:w-7/8 px-4"></div>
+        <div class="h-12 w-full">
+          <input type="text" id="new-tag-input" class="input sm:w-full" placeholder="Enter tag" />
+        </div>
+        <%= hidden_field_tag "album[tag_names]", "", id: "hidden-tags" %>
+        <br>
+        <%= form.submit "Create Album", class: "btn btn-neutral max-sm:w-2/5 sm:w-full" %>
+      <% end %>
+    </div>
+    <div class="w-sm h-80 bottom-0 max-lg:hidden">
+    </div>
+  </div>
+</div>

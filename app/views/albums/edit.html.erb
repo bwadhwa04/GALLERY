@@ -1,0 +1,62 @@
+<% content_for :page_js do %>
+  <%= javascript_include_tag "controllers/add_tags_dynamically", 'data-turbo-track': 'reload' %>
+<% end %>
+
+<%= render "partials/navbar" %>
+
+<div>
+  <div class="flex justify-around my-10 mb-20 xl:px-10 max-xl:w-full xl:w-4/5 mx-auto">
+    <div class="mt-30 max-xl:hidden">
+      <%= image_tag "cameraman-recording.gif" %>
+    </div>
+    <div class="flex max-xl:w-full xl:w-4/5 flex-wrap justify-around ">
+      <div class="max-md:w-7/8 md:w-4/5 lg:w-3/4 xl:w-2/3 flex flex-col xl:pl-20">
+        <%= form_with model: @album, method: :patch, html: { multipart: true, class: "w-full flex flex-col gap-3" } do |form| %>
+          <div class="flex w-full gap-2">
+            <div class="w-3/5">
+              <%= form.label :title %><br>
+              <%= form.text_field :title, class: "input w-11/12", required: true %>
+            </div>
+            <div class="w-2/5">
+              <%= form.label :images, "Add Images" %><br>
+              <%= form.file_field :images, multiple: true, class: "file-input file-input-neutral" %>
+            </div>
+          </div>
+          <div>
+            <%= form.label :description %><br>
+            <%= form.text_area :description, class: "input w-full h-18 text-wrap", required: true %>
+          </div>
+          <% if @album.tags.present?%>
+            <p class="font-bold -mb-2">Previous Tags:</p>
+            <div class="flex gap-1">
+              <% @album.tags.each do |tag| %>
+                <em class="rounded-sm px-1 bg-neutral text-white"><%= tag.tag_name %></em> 
+                <%= link_to "×", remove_tag_album_path(@album, tag.id),
+                 data: { turbo_method: :delete, turbo_confirm: "Are You sure u want to delete this tag?" } %>
+              <% end %>
+            </div>
+          <% end %>
+          <p class="font-semibold">New Tags:</p>
+          <div id="tags-display" class="float-left"></div>
+            <div class="h-12 w-full">
+              <input type="text" id="new-tag-input" class="input w-full" placeholder="Add tags" />
+            </div>
+            <%= hidden_field_tag "album[tag_names]", "", id: "hidden-tags" %>
+            <%= form.submit "Update Album", class: "btn btn-neutral" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class= "w-5/6 mx-auto mb-20 flex-wrap mt-10 flex max-sm:gap-[1px] gap-1">
+    <% @album.images.each do |image| %>
+      <div tabindex="0" class="max-sm:w-[21%] sm:w-[30%] md:w-[31%] lg:w-[23%] 2xl:w-[18%] max-sm:h-30 sm:h-42 md:h-48 cursor-pointer focus:scale-200 bg-base-200 shadow-gray-500 shadow-md mt-2 max-sm:focus:mx-16 sm:focus:mx-20 md:focus:mx-25 lg:focus:mx-10 2xl:focus:mx-30 rounded-xl overflow-hidden transition delay-100 duration-200">
+        <%= image_tag image, class: "w-full h-full" %>
+      </div>
+      <%= button_to "×",
+        @album, params: {image_id: image.id}, 
+        class: "btn btn-circle max-sm:p-1 -ml-4 w-6 h-6 btn-neutral border-white border-1",
+        method: :delete %>
+    <% end %>
+  </div>
+</div>

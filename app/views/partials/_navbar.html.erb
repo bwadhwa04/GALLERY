@@ -1,0 +1,62 @@
+<div class="w-full p-2 bg-black fixed z-50 mb-5">
+  <ul class="max-sm:w-full max-sm:pl-4 sm:w-[62%] md:w-7/12 lg:1/2 flex items-center justify-between float-right!">
+    <%= link_to root_path, class: "xl:ml-12" do %>
+      <%= image_tag "logo.png", class: "h-16" %>
+    <% end %>
+
+    <div class="drawer drawer-end w-20">
+      <input id="my-drawer-5" type="checkbox" class="drawer-toggle" />
+        <div class="drawer-content">
+          <!-- Page content here -->
+          <label for="my-drawer-5" class="drawer-button btn bg-neutral-700 text-white shadow-none border-none">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-8 stroke-current">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path> 
+            </svg>
+          </label>
+        </div>
+        <div class="drawer-side z-60">
+          <label for="my-drawer-5" aria-label="close sidebar" class="drawer-overlay"></label>
+          <div class="menu min-h-full flex-col bg-base-200 justify-between">
+            <ul class="w-80 align-center py-6">
+              <!-- Sidebar content here -->
+              <li>
+                <% if current_user.profile_image.attached? %>
+                  <%= image_tag current_user.profile_image, class: "hover:cursor-default w-40 h-39 mx-auto rounded-full p-0" %>
+                <% else %>
+                  <%= image_tag "default_profile_image.jpg", class: "hover:cursor-default w-40 h-39 mx-auto rounded-full p-0" %>
+                <% end %>
+              </li>
+              <li>
+                <p class="self-center my-4 text-xl hover:bg-transparent active:text-black! hover:cursor-default"><%= current_user.email %></p>
+              </li>
+              <li class="my-2">
+                <%= link_to "Home", root_path, class: " w-full text-md font-bold pl-10" %>
+              </li>
+              <li class="my-2">
+                <%= link_to "Edit profile", edit_user_registration_path, class: "w-full text-md font-semibold bg-grey-400 pl-10" %>
+              </li>
+              <li class="my-2">
+                <%= link_to "New album", new_album_path, class: "w-full text-md font-semibold bg-grey-400 pl-10" %>
+              </li>
+              <li>
+                <%= link_to "About us", about_path, class: "w-full text-md font-bold pl-10" %>
+              </li>
+              <li class="my-2">
+               <%= link_to "Sign Out", destroy_user_session_path,
+                  class: "w-full text-md font-bold text-red-600 pl-10",
+                  data: { turbo_method: :delete, turbo_confirm: "Are You sure u want to log out?" } %>
+              </li>
+            </ul>
+            <ul class="w-full overflow-hidden">
+              <%= button_to "Delete Account",
+                registration_path(current_user),
+                method: :delete,
+                data: { turbo_confirm: "Are you sure? This will delete your account permanently." },
+                class: "hover:bg-red-600 hover:text-white h-10 text-md transition duration-200 font-bold w-full bg-white text-red-500 border-red-500 border-2" %>
+            </ul>
+          </div>
+        </div>
+    </div>
+  </ul> 
+</div>
+<div class="h-20 w-full"></div>

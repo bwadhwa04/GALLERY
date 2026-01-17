@@ -1,0 +1,37 @@
+<%= render "partials/navbar" %>
+
+<div>
+  <div class="flex justify-around my-10 px-10 max-sm:w-[98%] max-xl:w-11/12 xl:w-4/5 mx-auto ">
+    <div class="mt-20 mr-20 max-xl:hidden">
+      <%= image_tag "cameraman-recording.gif" %>
+    </div>
+    <div class="flex max-xl:w-full xl:w-4/5 flex-wrap outline-5 outline-black rounded-2xl pb-10 pt-5 shadow-gray-400 shadow-lg">
+      <p class="max-sm:text-xl max-lg:text-3xl lg:text-5xl mb-5 w-full font-bold text-center px-10 break-all"><%= @album.title %></p>
+      <div class="w-3/4 flex flex-col max-xl:pl-5 xl:px-20">
+        <p class="max-sm:text-md sm:text-lg font-sans my-3 break-all"><span class="font-bold mr-4">Description:</span><%= @album.description %></p>
+        <% if @album.tags.present?%>
+          <p class="font-bold mb-2">Tags:</p>
+          <ul>
+            <% @album.tags.each do |tag| %>
+              <em class="rounded-sm p-1 bg-neutral text-white"><%= tag.tag_name %></em>  
+            <% end %>
+          </ul>
+        <% end %>
+      </div>
+      <div class=" w-1/4 max-md:px-4 md:px-10 pt-5">
+        <div class="float-right clear-right">
+          <%= link_to "Edit Album", edit_album_path(@album), class: "btn btn-neutral" %>
+          <%= button_to "delete Album", @album , method: :delete, data: {turbo_confirm: "Are you sure You want to delete this Album?"}, class: "mt-4 btn border-red-600 text-red-600 hover:bg-red-600 hover:text-white" %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class= "max-sm:w-[96%] sm:w-[95%] md:w-[90%] lg:w-5/6 mx-auto flex-wrap mt-20 mb-32 flex gap-3">
+    <% @album.images.each do |image| %>
+      <div tabindex="0" class= "max-sm:w-[23%] sm:w-[32%] lg:w-[24%] 2xl:w-[19%] max-sm:h-30 sm:h-42 md:h-48 cursor-pointer focus:scale-200 bg-base-200 shadow-gray-500 shadow-md mt-1 max-sm:focus:mx-16 sm:focus:mx-26 md:focus:mx-25 lg:focus:mx-10 2xl:focus:mx-30 rounded-xl overflow-hidden transition delay-100 duration-200">
+        <%= image_tag image, class: "w-full h-full" %>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+<div class="bg-[url(https://images.wallpapersden.com/image/download/black-color-liquid-4k_bGtpbmeUmZqaraWkpJRqZmdlrWdtbWU.jpg)] bg-cover">
+  <div class="hero mx-auto min-h-screen flex-col max-md:w-3/4 w-3/5">
+    <div class="backdrop-blur-lg p-4 rounded-2xl shadow-md -mt-24 shadow-black">
+      <div class="md:w-lg bg-white font-sans mx-auto rounded-xl shadow-md shadow-black flex flex-col items-center overflow-hidden py-4" >
+      <%= image_tag "white_logo.png", class: "w-1/2 mx-auto" %>
+        <h2 class="text-4xl p-2 font-bold w-full text-center" >Reset Password</h2>
+        <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "w-5/6" }) do |f| %>
+          <div class="field mt-2 ">
+            <%= f.label :email, class: "text-sm" %><br />
+            <%= f.email_field :email, class: "input bg-gray-100 w-full mt-2 mb-2", autofocus: true, autocomplete: "email", required: true %>
+          </div>
+          <%= render "devise/shared/error_messages", resource: resource %>
+          <div class="actions">
+            <%= f.submit "Submit", class: "btn btn-neutral w-full mt-4" %>
+          </div>
+        <% end %>
+
+        <div class="my-6 flex-col text-sm justify-between w-4/5">
+        <%= render "devise/shared/links" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%
+=begin%>
+ <h2>Forgot your password?</h2>
+
+<%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
+  <%= render "devise/shared/error_messages", resource: resource %>
+
+  <div class="field">
+    <%= f.label :email %><br />
+    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Send me reset password instructions" %>
+  </div>
+<% end %>
+
+<%= render "devise/shared/links" %> 
+<%
+=end%>

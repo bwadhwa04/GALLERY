@@ -1,0 +1,54 @@
+<%= render "partials/navbar" %>
+
+<div class="min-h-screen bg-[url(https://img.freepik.com/free-vector/seamless-white-interlaced-rounded-arc-patterned-background_53876-97975.jpg?semt=ais_hybrid&w=740&q=80)] pt-15">
+
+<div class="max-sm:w-4/5 w-lg mx-auto backdrop-blur-xl p-5 rounded-xl shadow-gray-600 shadow-lg">
+<div class="bg-base-200 shadow-md shadow-gray-500 rounded-lg p-5 ">
+<h2 class="text-3xl text-center mb-4 font-extrabold">Edit Profile</h2>
+
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "flex flex-col gap-4" }) do |f| %>
+  <%= render "devise/shared/error_messages", resource: resource %>
+
+  <div class="text-sm">Add New profile Image
+    <%= f.file_field :profile_image, class: "file-input file-input-neutral" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :email, class: "text-sm " %><br />
+    <%= f.email_field :email, class: "input w-full", autofocus: true, autocomplete: "email" %>
+  </div>
+
+  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+    <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :password, class: "text-sm " %> <i class="text-sm">(leave blank if you don't want to change it)</i><br />
+    <%= f.password_field :password, class: "input w-full", autocomplete: "new-password" %>
+    <% if @minimum_password_length %>
+      <br />
+      <em class="text-xs "><%= @minimum_password_length %> characters minimum</em>
+    <% end %>
+  </div>
+
+  <div class="field">
+    <%= f.label :password_confirmation, class: "text-sm " %><br />
+    <%= f.password_field :password_confirmation, class: "input w-full", autocomplete: "new-password" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :current_password, class: "text-sm " %> <i>(required)</i><br />
+    <%= f.password_field :current_password, class: "input w-full", autocomplete: "current-password" %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Update", class: "btn btn-neutral w-full" %>
+  </div>
+<% end %>
+
+<%= link_to "Back", :back, class: "btn btn-neutral mt-4" %>
+</div>
+
+</div>
+
+</div>
