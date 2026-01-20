@@ -27,6 +27,12 @@
                 <% end %>
               </li>
               <li>
+                <%= form_with url: '/attach_profile_image', method: :patch, html: { class: "hover:bg-transparent mt-2 w-7/8 mx-auto"} do |form| %>
+                  <%= form.file_field :profile_image, class: "file-input file-input-neutral" %>
+                  <%= form.submit "save", class: "btn btn-neutral" %>
+                <% end %>
+              </li>
+              <li>
                 <p class="self-center my-4 text-xl hover:bg-transparent active:text-black! hover:cursor-default"><%= current_user.email %></p>
               </li>
               <li class="my-2">

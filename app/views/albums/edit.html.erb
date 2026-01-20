@@ -26,22 +26,21 @@
             <%= form.label :description %><br>
             <%= form.text_area :description, class: "input w-full h-18 text-wrap", required: true %>
           </div>
-          <% if @album.tags.present?%>
-            <p class="font-bold -mb-2">Previous Tags:</p>
-            <div class="flex gap-1">
-              <% @album.tags.each do |tag| %>
-                <em class="rounded-sm px-1 bg-neutral text-white"><%= tag.tag_name %></em> 
-                <%= link_to "×", remove_tag_album_path(@album, tag.id),
-                 data: { turbo_method: :delete, turbo_confirm: "Are You sure u want to delete this tag?" } %>
-              <% end %>
-            </div>
-          <% end %>
-          <p class="font-semibold">New Tags:</p>
-          <div id="tags-display" class="float-left"></div>
-            <div class="h-12 w-full">
-              <input type="text" id="new-tag-input" class="input w-full" placeholder="Add tags" />
-            </div>
-            <%= hidden_field_tag "album[tag_names]", "", id: "hidden-tags" %>
+          
+            <p class="font-semibold">Existing Tags:<em class="text-sm font-normal"> (select the tags you want to delete)</em> </p>
+              <div class="flex gap-2 flex-wrap mb-3">
+                <%= form.fields_for :tags do |t| %>
+                    <%= t.check_box :_destroy, class: "checkbox checkbox-neutral ml-1 -mr-1 mt-[6px] w-5 h-5" %>
+                  <label class="flex items-center gap-1 bg-neutral text-white px-2 py-1 rounded">
+                    <em class="previous_tag"><%= t.object.tag_name %></em></label>
+                <% end %>
+              </div>
+
+              <p class="font-semibold">New Tags:</p>
+              <input type="text" id="new-tag-input" class="input w-full mb-2" placeholder="Add tags" />
+
+              <div id="tags-display" class="flex gap-2 flex-wrap mb-4"></div>
+
             <%= form.submit "Update Album", class: "btn btn-neutral" %>
         <% end %>
       </div>

@@ -4,6 +4,7 @@ addEventListener("turbo:load", function() {
   const tagInput = document.getElementById("new-tag-input");
   const tagsDisplay = document.getElementById("tags-display");
   const hiddenTagsField = document.getElementById("hidden-tags");
+  const previous_tags = document.querySelectorAll(".previous_tag");
 
   let tags = [];
 
@@ -11,18 +12,17 @@ addEventListener("turbo:load", function() {
     tagsDisplay.innerHTML = "";
 
     tags.forEach((tag, index) => {
+      if(previous_tags) { index = index + previous_tags.length;}
       const tagElement = document.createElement("span");
       tagElement.className = "tag";
 
-      tagElement.innerHTML = `<span class="bg-neutral text-white p-1 rounded-sm">
-        ${tag}</span>
-        <span class="tag-close" style="cursor: pointer;" data-index="${index}">&times;</span>
+      tagElement.innerHTML = `<p><span class="bg-neutral text-white p-1 rounded-sm overflow-visible">${tag}
+        <input type="text" class="hidden" id="album_tags_attributes_${index}_tag_name" name="album[tags_attributes][${index}][tag_name]" value="${tag}" /></span>
+        <span class="tag-close" style="cursor: pointer;" data-index="${index-previous_tags.length}">&times;</span></p>
       `;
 
       tagsDisplay.appendChild(tagElement);
     });
-
-    hiddenTagsField.value = JSON.stringify(tags);
   }
 
   tagInput.addEventListener("keydown", (e) => {

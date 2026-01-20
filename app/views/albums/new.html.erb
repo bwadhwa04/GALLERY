@@ -19,14 +19,16 @@
         <%= form.label :description %>
         <%= form.text_area :description, class: "textarea textarea-neutral sm:w-full", placeholder: "Enter description for your album",  required: true %><br>
 
-        <%= form.file_field :images, multiple: true, class: "file-input file-input-neutral", required: true %> <br>
+        <%= form.file_field :images, multiple: true, class: "file-input file-input-neutral" %><br>
 
-        <div id="tags-display" class="max-sm:w-7/8 px-4"></div>
+        <%= form.fields_for :tags do |t| %>
+          <div id="tags-display" class="max-sm:w-7/8 px-4 flex flex-wrap gap-1"></div>
+        <% end %>
+
         <div class="h-12 w-full">
           <input type="text" id="new-tag-input" class="input sm:w-full" placeholder="Enter tag" />
         </div>
-        <%= hidden_field_tag "album[tag_names]", "", id: "hidden-tags" %>
-        <br>
+
         <%= form.submit "Create Album", class: "btn btn-neutral max-sm:w-2/5 sm:w-full" %>
       <% end %>
     </div>
